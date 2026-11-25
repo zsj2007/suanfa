@@ -1,0 +1,21 @@
+# 编译目录
+build/
+cmake-build-*/
+bin/
+obj/
+
+# 编译产物
+*.o
+*.out
+*.exe
+*.a
+*.so
+
+# CMake 生成文件
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# 调试文件
+*.log
+*.d
