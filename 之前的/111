@@ -1,0 +1,7 @@
+vector	push_back()	序列容器，在末尾添加
+deque	push_back() / push_front()	序列容器，两端都可加
+list	push_back() / push_front()	序列容器，两端都可加
+string	push_back()	序列容器，末尾加字符
+stack	push()	适配器，屏蔽了底层细节
+queue	push()	适配器，屏蔽了底层细节
+priority_queue	push()	适配器，屏蔽了底层细节
