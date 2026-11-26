@@ -1,21 +1,19 @@
-# 编译目录
-build/
-cmake-build-*/
-bin/
-obj/
+# 默认忽略所有文件
+*
 
-# 编译产物
-*.o
-*.out
-*.exe
-*.a
-*.so
+# 允许遍历子目录
+!*/
 
-# CMake 生成文件
-CMakeCache.txt
-CMakeFiles/
-cmake_install.cmake
+# 保留源代码
+!*.cpp
+!*.c
+!*.h
+!*.hpp
 
-# 调试文件
-*.log
-*.d
+# 保留笔记和文档
+!*.md
+!*.txt
+!*.pdf
+
+# 保留 Git 配置
+!.gitignore

@@ -29,7 +29,7 @@ while(!qu.empty())
 {
     if(dis[to[i]]>dis[a]+val[i])
     {dis[to[i]]=dis[a]+val[i];
-        qu.push(to[i]
+        qu.push(to[i]);
 }//chong fu
 
 }
