@@ -46,7 +46,8 @@ void dfs(int a)
             dfs(b);
         }
     }
-    id[++idx]=a;
+    id[++idx]=a;//后序记录，倒叙输出，是按照完成时间从晚到早，1>2,1>3,2>3，后序保证321.
+    //而前序按照进入时间，可能颠倒23
 }
 int main()
 {
@@ -78,3 +79,39 @@ int main()
 
 
 }
+
+/*
+非递归
+bool vis[M];
+int cur[M];
+
+void dfs(int start)
+{
+    stack<int> st;
+    vis[start] = true;
+    cur[start] = h[start];
+    st.push(start);
+
+    while (!st.empty())
+    {
+        int a = st.top();
+        int e = cur[a];
+
+        if (e == 0)
+        {
+            id[++idx] = a;
+            st.pop();
+            continue;
+        }
+
+        cur[a] = bran[e].nxt;
+        int b = bran[e].to;
+        if (!vis[b])
+        {
+            vis[b] = true;
+            cur[b] = h[b];
+            st.push(b);
+        }
+    }
+}
+*/
