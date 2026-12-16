@@ -22,7 +22,7 @@ vector<int> prefix(const string s)
     }
     return pi;
 }
-void kmp(string a,string b)
+void kmp(const string& a,const string& b)
 {
     vector<int>pi=prefix(b);
     int j=0;
@@ -32,14 +32,14 @@ void kmp(string a,string b)
         while(j>0&&a[i]!=b[j])
         {
             j=pi[j-1];
-        }/*!*/
+        }
         if(a[i]==b[j])
         {
             j++;
         }
         if(j==b.size())
         {
-            int tmp=i-j+1;
+            int tmp=i-j+1;//0基
             cout<<tmp<<endl;
             j=pi[j-1];/*!*/
         }
@@ -50,7 +50,6 @@ int main()
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     cin>>s1>>s2;
-    prefix(s2);
     kmp(s1,s2);
     return 0;
 
