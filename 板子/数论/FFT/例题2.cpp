@@ -108,14 +108,75 @@ vector<long long> convolution(const vector<int>& A,
     vector<long long> c(n + m - 1);
 
     for (int i = 0; i < n + m - 1; i++)
-        c[i] = llround(a[i].real());
+        c[i] = llround(a[i].real());//这是四舍五入函数，因为单位根是double,可能有精度问题。并且结果是负数时候，不能+0.5然后强行转int,因为这个转换是向0取整
 
     return c;
 }
 
+vector<int> st(200005,0),so(200005,0),sb(200005,0),sy(200005,0);
+vector<int>s0t(200005,0),s0o(200005,0),s0b(200005,0),s0y(200005,0);
+vector<int>ans(200005,0);
+int answ;
 
-// 使用
-vector<int> a = {1, 2, 3};
-vector<int> b = {4, 5, 6};
+int main()
+{
+    int T;
+    cin>>T;
+    while(T>0)
+    {
+        T--;
+        string s,s0;
+        cin>>s0>>s;
+        int K;
+        cin>>K;
+        answ=0;
+         int m=s.size();
+        int n=s0.size();
+        reverse(s.begin(),s.end());
+        st.assign(m, 0);
+        so.assign(m, 0);
+        sb.assign(m, 0);
+        sy.assign(m, 0);
 
-auto c = convolution(a, b);
+        s0t.assign(n, 0);
+        s0o.assign(n, 0);
+        s0b.assign(n, 0);
+        s0y.assign(n, 0);
+        for(int i=0;i<s0.size();i++)
+        {
+            if(s0[i]=='T')
+            s0t[i]=1;
+            else if(s0[i]=='O')
+            s0o[i]=1;
+            else if(s0[i]=='B')
+            s0b[i]=1;
+            else if(s0[i]=='Y')
+            s0y[i]=1;
+        }
+        for(int i=0;i<s.size();i++)
+        {
+            if(s[i]=='T')
+            st[i]=1;
+            else if(s[i]=='O')
+            so[i]=1;
+            else if(s[i]=='B')
+            sb[i]=1;
+            else if(s[i]=='Y')
+            sy[i]=1;
+        }
+       
+        
+        auto c1=convolution(s0t,st);
+        auto c2=convolution(s0o,so);
+        auto c3=convolution(s0b,sb);
+        auto c4=convolution(s0y,sy);
+        for(int i=m-1;i<=n-1;i++)
+        {
+            ans[i]=c1[i]+c2[i]+c3[i]+c4[i];
+            if(m-ans[i]<=K)
+            answ++;
+        }
+        cout<<answ<<endl;
+    }
+    return 0;
+}

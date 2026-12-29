@@ -38,6 +38,42 @@ bool intersect(int i, int j) {
         && sgn(d3)*sgn(d4)<0;
 }
     
+/*
+// 判断点 c 是否在线段 ab 上
+bool onSegment(Point a,Point b,Point c)
+{
+    return cross(b-a,c-a)==0 &&
+           min(a.x,b.x)<=c.x &&
+           c.x<=max(a.x,b.x) &&
+           min(a.y,b.y)<=c.y &&
+           c.y<=max(a.y,b.y);
+}
+
+// 判断两条线段是否相交，包含端点和共线重叠
+bool intersect(int i,int j)
+{
+    Point a=line[i].a,b=line[i].b;
+    Point c=line[j].a,d=line[j].b;
+
+    ll d1=cross(b-a,c-a);
+    ll d2=cross(b-a,d-a);
+    ll d3=cross(d-c,a-c);
+    ll d4=cross(d-c,b-c);
+
+    // 严格相交
+    if(sgn(d1)*sgn(d2)<0 &&
+       sgn(d3)*sgn(d4)<0)
+        return true;
+
+    // 端点接触及共线重叠
+    if(d1==0 && onSegment(a,b,c)) return true;
+    if(d2==0 && onSegment(a,b,d)) return true;
+    if(d3==0 && onSegment(c,d,a)) return true;
+    if(d4==0 && onSegment(c,d,b)) return true;
+
+    return false;
+}
+*/
 // 当前扫描线横坐标
 ll X;
 

@@ -1,0 +1,35 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+const int N = 10000;
+const int MOD = 1000000000;
+
+int dp[N+1];
+
+int main()
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    dp[0] = 1;
+
+ 
+    for(int j=1;j<=N;j++)
+    {
+        for(int w=1;w<=j;w+=2)
+        {
+            dp[j]=(dp[j]+dp[j-w])%MOD;
+        }
+    }
+
+    int T, n;
+    cin >> T;
+
+    while(T--)
+    {
+        cin >> n;
+        cout << dp[n] << '\n';
+    }
+
+    return 0;
+}

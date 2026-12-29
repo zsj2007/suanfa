@@ -39,12 +39,12 @@ void bfs(int s)
 
             if(dp[v][0]!=-1&&dp[v][1]!=-1)
                 continue;
-            else if(dp[v][0]==-1&&dp[u][1]!=-1)
+             if(dp[v][0]==-1&&dp[u][1]!=-1)
             {
                 dp[v][0]=dp[u][1]+1;
                  qu.push(v);
             }
-            else if(dp[v][1]==-1&&dp[u][0]!=-1)
+             if(dp[v][1]==-1&&dp[u][0]!=-1)
             {
                 dp[v][1]=dp[u][0]+1;
                  qu.push(v);
