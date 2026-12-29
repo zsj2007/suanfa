@@ -15,5 +15,8 @@
 !*.txt
 !*.pdf
 
+# 保留 PNG 图片
+!*.png
+
 # 保留 Git 配置
 !.gitignore
